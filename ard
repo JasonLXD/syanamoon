@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="format-detection" content="telephone=yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>澳睿丁教育廿一载育英路·21周年庆典</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C91F37', // 喜庆红色
+                        secondary: '#0A2463', // 剑桥蓝
+                        accent: '#FFC107', // 金色点缀
+                        dark: '#1F2937',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        cambridge: ['"Times New Roman"', 'serif'], // 剑桥风格字体
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            }
+            .animate-float {
+                animation: float 3s ease-in-out infinite;
+            }
+            .animate-pulse-slow {
+                animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+            }
+            @keyframes float {
+                0% { transform: translateY(0px); }
+                50% { transform: translateY(-10px); }
+                100% { transform: translateY(0px); }
+            }
+            .bg-gradient-red {
+                background: linear-gradient(135deg, #C91F37 0%, #991B1B 100%);
+            }
+            .bg-gradient-cambridge {
+                background: linear-gradient(135deg, #0A2463 0%, #1E3A8A 100%);
+            }
+            .wechat-toast {
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                padding: 12px 20px;
+                background: rgba(0, 0, 0, 0.7);
+                color: white;
+                border-radius: 8px;
+                z-index: 9999;
+                opacity: 0;
+                transition: opacity 0.3s;
+                pointer-events: none;
+            }
+            .wechat-toast.show {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800 overflow-x-hidden">
+    <!-- 微信提示弹窗 -->
+    <div class="wechat-toast" id="toast"></div>
+
+    <!-- 顶部导航 -->
+    <nav class="fixed top-0 left-0 right-0 bg-white/95 backdrop-blur-sm shadow-md z-50 transition-all duration-300">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <!-- 品牌LOGO区域 -->
+                <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                    <span class="text-white font-bold text-lg">澳睿丁</span>
+                </div>
+                <span class="font-bold text-lg text-primary hidden sm:inline-block">澳睿丁教育</span>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#invitation" class="text-gray-600 hover:text-primary transition-colors text-sm sm:text-base">邀请函</a>
+                <a href="#offers" class="text-gray-600 hover:text-primary transition-colors text-sm sm:text-base">优惠方案</a>
+                <a href="#about" class="text-gray-600 hover:text-primary transition-colors text-sm sm:text-base">关于我们</a>
+                <a href="#contact" class="bg-primary text-white px-4 py-1.5 rounded-lg text-sm sm:text-base hover:bg-primary/90 transition-colors">咨询报名</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页Banner -->
+    <section class="pt-16 bg-gradient-red h-[80vh] flex items-center justify-center relative overflow-hidden">
+        <!-- 装饰元素 -->
+        <div class="absolute top-0 left-0 w-full h-full opacity-10">
+            <div class="absolute top-10 left-10 w-40 h-40 border-4 border-white rounded-full"></div>
+            <div class="absolute bottom-20 right-10 w-60 h-60 border-4 border-white rounded-full"></div>
+            <div class="absolute top-1/2 left-1/4 w-20 h-20 bg-white rounded-full"></div>
+        </div>
+        <!-- 剑桥元素装饰 -->
+        <div class="absolute top-1/4 right-10 hidden lg:block">
+            <img src="https://picsum.photos/id/180/200/200" alt="剑桥风格装饰" class="w-32 h-32 object-contain animate-float" />
+        </div>
+        <div class="container mx-auto px-4 z-10 text-center">
+            <h1 class="text-[clamp(2rem,6vw,4rem)] font-bold text-white mb-4 text-shadow animate-pulse-slow">
+                廿一载育英路
+            </h1>
+            <p class="text-[clamp(1.2rem,4vw,2rem)] text-white/90 mb-8 font-cambridge">
+                澳睿丁教育21周年庆典
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4 mb-12">
+                <a href="#invitation" class="bg-white text-primary font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors transform hover:scale-[1.02] active:scale-[0.98]">
+                    查看邀请函
+                </a>
+                <a href="#offers" class="bg-transparent border-2 border-white text-white font-bold py-3 px-8 rounded-lg hover:bg-white/10 transition-colors transform hover:scale-[1.02] active:scale-[0.98]">
+                    了解优惠
+                </a>
+            </div>
+            <!-- 倒计时 -->
+            <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4 max-w-md mx-auto">
+                <p class="text-white text-sm sm:text-base mb-2">活动倒计时</p>
+                <div class="flex justify-center space-x-3 sm:space-x-6">
+                    <div class="bg-white rounded-lg p-2 sm:p-4">
+                        <div class="text-[clamp(1.2rem,4vw,1.8rem)] font-bold text-primary" id="days">0</div>
+                        <div class="text-xs sm:text-sm text-white">天</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 sm:p-4">
+                        <div class="text-[clamp(1.2rem,4vw,1.8rem)] font-bold text-primary" id="hours">0</div>
+                        <div class="text-xs sm:text-sm text-white">时</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 sm:p-4">
+                        <div class="text-[clamp(1.2rem,4vw,1.8rem)] font-bold text-primary" id="minutes">0</div>
+                        <div class="text-xs sm:text-sm text-white">分</div>
+                    </div>
+                    <div class="bg-white rounded-lg p-2 sm:p-4">
+                        <div class="text-[clamp(1.2rem,4vw,1.8rem)] font-bold text-primary" id="seconds">0</div>
+                        <div class="text-xs sm:text-sm text-white">秒</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 邀请函区域 -->
+    <section id="invitation" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-3">
+                    <i class="fa fa-envelope mr-1"></i> 诚挚邀请
+                </span>
+                <h2 class="text-[clamp(1.5rem,4vw,2.2rem)] font-bold text-dark mb-3">澳睿丁教育21周年庆典邀请函</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">廿一载春秋育英路·新校焕新伴您同行，诚邀您共赴盛典</p>
+            </div>
+
+            <div class="bg-white rounded-2xl shadow-xl p-6 sm:p-8 border border-gray-100 max-w-4xl mx-auto relative overflow-hidden">
+                <!-- 红色喜庆装饰 -->
+                <div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-bl-full"></div>
+                <div class="absolute bottom-0 left-0 w-32 h-32 bg-secondary/5 rounded-tr-full"></div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center relative z-10">
+                    <div>
+                        <div class="mb-6">
+                            <h3 class="text-xl sm:text-2xl font-bold text-primary mb-4">活动信息</h3>
+                            <ul class="space-y-4">
+                                <li class="flex items-start">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-calendar text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-dark">活动时间</h4>
+                                        <p class="text-gray-600">2025年9月21日 10:00~12:00</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-map-marker text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-dark">活动地址</h4>
+                                        <p class="text-gray-600">广州市天河区暨南商业中心3楼</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-star text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-dark">活动亮点</h4>
+                                        <p class="text-gray-600">专属优惠、校区参观、课程体验、互动抽奖</p>
+                                    </div>
+                                </li>
+                                <li class="flex items-start">
+                                    <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                        <i class="fa fa-language text-primary"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-semibold text-dark">特色体验</h4>
+                                        <p class="text-gray-600">剑桥英语课程展示、全英话剧片段表演、Kip Reading教学体验</p>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="#contact" class="inline-block bg-primary text-white font-bold py-3 px-6 rounded-lg hover:bg-primary/90 transition-colors transform hover:scale-[1.02] active:scale-[0.98]">
+                            预约参加
+                        </a>
+                    </div>
+                    <div class="bg-gray-50 rounded-xl p-4 sm:p-6 border border-gray-200">
+                        <div class="text-center mb-6">
+                            <div class="inline-block p-3 bg-primary/10 rounded-full mb-3">
+                                <i class="fa fa-paper-plane text-primary text-2xl"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-dark">邀请函</h3>
+                        </div>
+                        <div class="prose max-w-none text-gray-700">
+                            <p class="mb-4">尊敬的家长：</p>
+                            <p class="mb-4">时光荏苒，澳睿丁教育已陪伴孩子们走过21个春秋。从2005年创立至今，我们始终秉承"以学生为中心"的理念，专注幼少儿英语教育，依托剑桥英语体系，培养了一批又一批具备英语运用能力与国际视野的优秀学员。</p>
+                            <p class="mb-4">值此21周年庆典之际，我们诚挚邀请您于2025年9月21日莅临广州市天河区暨南商业中心3楼校区，共同见证澳睿丁的成长，体验优质课程，享受专属优惠。</p>
+                            <p>期待您与孩子的到来！</p>
+                            <p class="mt-6 text-right font-semibold">澳睿丁教育 敬邀</p>
+                            <p class="text-right text-gray-600">2025年9月</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 优惠方案区域 -->
+    <section id="offers" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-secondary/10 text-secondary rounded-full text-sm font-medium mb-3">
+                    <i class="fa fa-tag mr-1"></i> 专属优惠
+                </span>
+                <h2 class="text-[clamp(1.5rem,4vw,2.2rem)] font-bold text-dark mb-3">21周年庆典优惠方案</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">限时专属优惠，仅活动当天开放报名，逾期恢复原价</p>
+            </div>
+
+            <!-- 优惠说明 -->
+            <div class="max-w-3xl mx-auto bg-white rounded-xl shadow-md p-6 sm:p-8 border border-gray-100">
+                <h3 class="text-xl font-bold text-primary mb-4 flex items-center">
+                    <i class="fa fa-info-circle mr-2"></i> 优惠说明
+                </h3>
+                <ul class="space-y-4 text-gray-700">
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">1</span>
+                        <p><span class="font-medium">奖学金性质：</span>21周年专属奖学金2100元等价于10次课（按210元/次课核算，与常规课时单价一致），仅可用于本次课程套餐抵扣，不兑现、不找零。</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">2</span>
+                        <p><span class="font-medium">优惠时效性：</span>优惠套餐仅在2025年9月21日上午活动当天开放报名，逾期恢复原价。</p>
+                    </li>
+                    <li class="flex items-start">
+                        <span class="w-6 h-6 bg-primary/10 text-primary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">3</span>
+                        <p><span class="font-medium">课程有效期：</span>课程自报名缴费之日起12个月内有效，确保学习效果；加赠课程与主课程有效期一致。</p>
+                    </li>
+                </ul>
+                <div class="mt-8 text-center">
+                    <a href="#contact" class="inline-block bg-primary text-white font-bold py-3 px-8 rounded-lg hover:bg-primary/90 transition-colors transform hover:scale-[1.02] active:scale-[0.98]">
+                        锁定优惠名额
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 关于我们区域 -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-primary/10 text-primary rounded-full text-sm font-medium mb-3">
+                    <i class="fa fa-building mr-1"></i> 品牌故事
+                </span>
+                <h2 class="text-[clamp(1.5rem,4vw,2.2rem)] font-bold text-dark mb-3">澳睿丁教育：21年专注幼少儿英语</h2>
+                <p class="text-gray-600 max-w-2xl mx-auto">从2005到2025，以专业教育品质，陪伴孩子成长每一步</p>
+            </div>
+
+            <!-- 品牌历程 -->
+            <div class="max-w-4xl mx-auto mb-16">
+                <div class="relative">
+                    <!-- 时间轴线 -->
+                    <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/20"></div>
+                    
+                    <!-- 历程节点 -->
+                    <div class="space-y-12 relative">
+                        <!-- 2005年 -->
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                <h3 class="text-xl font-bold text-primary mb-2">2005年 创立之初</h3>
+                                <p class="text-gray-600">原名暨南国际语言村，正式开启幼少儿英语教育之路，采用小班教学模式，奠定专业教学基础。</p>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full z-10"></div>
+                            <div class="md:w-1/2 md:pl-12 hidden md:block">
+                                <img src="https://picsum.photos/id/20/300/200" alt="2005年创立" class="rounded-lg shadow-md w-full max-w-xs mx-auto" />
+                            </div>
+                        </div>
+                        
+                        <!-- 2015-2019年 -->
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 hidden md:block">
+                                <img src="https://picsum.photos/id/42/300/200" alt="2015-2019发展" class="rounded-lg shadow-md w-full max-w-xs mx-auto" />
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full z-10"></div>
+                            <div class="md:w-1/2 md:pl-12 mb-6 md:mb-0">
+                                <h3 class="text-xl font-bold text-primary mb-2">2015-2019年 稳步发展</h3>
+                                <p class="text-gray-600">课程体系延展至16岁，引入剑桥测评体系，助力学员雅思成绩提升，实现剑桥测评100%通过率与80%优秀率。</p>
+                            </div>
+                        </div>
+                        
+                        <!-- 2019-2023年 -->
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 md:text-right mb-6 md:mb-0">
+                                <h3 class="text-xl font-bold text-primary mb-2">2019-2023年 创新突破</h3>
+                                <p class="text-gray-600">疫情与"双减"政策下，优化线上教学模式，聚焦探究性学习，明确培养"讲好中国故事"的复合型人才目标。</p>
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full z-10"></div>
+                            <div class="md:w-1/2 md:pl-12 hidden md:block">
+                                <img src="https://picsum.photos/id/60/300/200" alt="2019-2023创新" class="rounded-lg shadow-md w-full max-w-xs mx-auto" />
+                            </div>
+                        </div>
+                        
+                        <!-- 2023年至今 -->
+                        <div class="flex flex-col md:flex-row items-center">
+                            <div class="md:w-1/2 md:pr-12 hidden md:block">
+                                <img src="https://picsum.photos/id/28/300/200" alt="2023至今" class="rounded-lg shadow-md w-full max-w-xs mx-auto" />
+                            </div>
+                            <div class="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-primary rounded-full z-10"></div>
+                            <div class="md:w-1/2 md:pl-12">
+                                <h3 class="text-xl font-bold text-primary mb-2">2023年至今 全面升级</h3>
+                                <p class="text-gray-600">深化课程体系，融合跨学科知识，启动数学项目与托管服务，采用线上线下结合模式，保障教育公平与学员全面发展。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 办学特色与荣誉 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- 办学特色 -->
+                <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 border border-gray-100">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fa fa-star mr-2"></i> 办学特色
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-gray-50 rounded-lg p-4 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                                <i class="fa fa-child text-primary text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">素质教育</h4>
+                            <p class="text-sm text-gray-600">兼顾语言能力与综合素养培养</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                                <i class="fa fa-comments text-primary text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">沉浸式教育</h4>
+                            <p class="text-sm text-gray-600">全英文教学环境，提升语言感知</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                                <i class="fa fa-book text-primary text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">特色教材</h4>
+                            <p class="text-sm text-gray-600">依托剑桥体系，定制专属教材</p>
+                        </div>
+                        <div class="bg-gray-50 rounded-lg p-4 flex flex-col items-center text-center">
+                            <div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-3">
+                                <i class="fa fa-home text-primary text-xl"></i>
+                            </div>
+                            <h4 class="font-semibold mb-1">舒适环境</h4>
+                            <p class="text-sm text-gray-600">打造温馨优质的学习空间</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 荣誉资质 -->
+                <div class="bg-white rounded-xl shadow-md p-6 sm:p-8 border border-gray-100">
+                    <h3 class="text-xl font-bold text-primary mb-6 flex items-center">
+                        <i class="fa fa-trophy mr-2"></i> 荣誉资质
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-certificate"></i>
+                            </div>
+                            <p class="text-gray-700">剑桥国际CICE授权考点，官方权威认证</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-certificate"></i>
+                            </div>
+                            <p class="text-gray-700">荣膺"中国少儿英语教育十大品牌"</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-certificate"></i>
+                            </div>
+                            <p class="text-gray-700">全国幼儿英语特色教学实验基地</p>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="w-8 h-8 bg-secondary/10 text-secondary rounded-full flex items-center justify-center mr-3 flex-shrink-0 mt-0.5">
+                                <i class="fa fa-certificate"></i>
+                            </div>
+                            <p class="text-gray-700">央视"希望之星"英语大赛最佳组织单位</p>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系报名区域 -->
+    <section id="contact" class="py-16 bg-gradient-red text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="inline-block px-3 py-1 bg-white/10 text-white rounded-full text-sm font-medium mb-3">
+                    <i class="fa fa-phone mr-1"></i> 联系报名
+                </span>
+                <h2 class="text-[clamp(1.5rem,4vw,2.2rem)] font-bold mb-3">立即预约，锁定优惠</h2>
+                <p class="max-w-2xl mx-auto opacity-90">活动当天报名享专属优惠，填写表单或直接联系老师预约</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <!-- 报名表单 -->
+                <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 sm:p-8">
+                    <h3 class="text-xl font-bold mb-6">预约报名表单</h3>
+                    <form id="signupForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="parentName">家长姓名</label>
+                            <input type="text" id="parentName" class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white" placeholder="请输入您的姓名" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="phone">联系电话</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white" placeholder="请输入您的电话号码" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="childName">孩子姓名</label>
+                            <input type="text" id="childName" class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white" placeholder="请输入孩子姓名" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="childAge">孩子年龄</label>
+                            <input type="number" id="childAge" min="3" max="16" class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-white" placeholder="请输入孩子年龄" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-1" for="interest">感兴趣课程</label>
+                            <select id="interest" class="w-full px-4 py-2 rounded-lg bg-white/20 border border-white/30 text-white focus:outline-none focus:ring-2 focus:ring-white" required>
+                                <option value="" disabled selected>请选择课程类型</option>
+                                <option value="cambridge">剑桥英语课程</option>
+                                <option value="drama">全英话剧课程</option>
+                                <option value="kip">Kip Reading课程</option>
+                                <option value="other">其他课程</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="w-full bg-white text-primary font-bold py-3 px-6 rounded-lg hover:bg-gray-100 transition-colors transform hover:scale-[1.02] active:scale-[0.98]">
+                            提交预约
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 联系方式与校区信息 -->
+                <div class="flex flex-col justify-center">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 sm:p-8 mb-6">
+                        <h3 class="text-xl font-bold mb-6">联系方式</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-phone text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Nancy老师</h4>
+                                    <p class="opacity-90">
+                                        <a href="tel:18122006329" class="underline">18122006329</a>（点击可拨打）
+                                    </p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                    <i class="fa fa-map-marker text-white"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">校区地址</h4>
+                                    <p class="opacity-90">广州市天河区暨南商业中心3楼301澳睿丁教育</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    // 计算导航栏高度，避免内容被遮挡
+                    const navHeight = document.querySelector('nav').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - navHeight;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 微信环境提示
+                    showToast('正在跳转...');
+                }
+            });
+        });
+
+        // 倒计时功能
+        function updateCountdown() {
+            // 活动日期：2025年9月21日 10:00
+            const eventDate = new Date('2025-09-21T10:00:00');
+            const now = new Date();
+            const diff = eventDate - now;
+            
+            if (diff <= 0) {
+                document.getElementById('days').textContent = '0';
+                document.getElementById('hours').textContent = '0';
+                document.getElementById('minutes').textContent = '0';
+                document.getElementById('seconds').textContent = '0';
+                return;
+            }
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        // 初始更新一次倒计时
+        updateCountdown();
+        // 每秒更新一次倒计时
+        setInterval(updateCountdown, 1000);
+
+        // 表单提交处理
+        document.getElementById('signupForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 获取表单数据
+            const formData = {
+                parentName: document.getElementById('parentName').value,
+                phone: document.getElementById('phone').value,
+                childName: document.getElementById('childName').value,
+                childAge: document.getElementById('childAge').value,
+                interest: document.getElementById('interest').value
+            };
+            
+
+
+            // 在实际应用中，这里会发送数据到服务器
+            // 这里仅做演示
+            console.log('表单提交数据:', formData);
+            
+            // 显示提交成功提示
+            showToast('预约提交成功！我们会尽快与您联系');
+            
+            // 重置表单
+            this.reset();
+        });
+
+        // 微信风格提示框
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2000);
+        }
+
+        // 检测是否在微信中打开
+        function isWechatBrowser() {
+            const userAgent = navigator.userAgent.toLowerCase();
+            return userAgent.includes('micromessenger');
+        }
+
+        // 页面加载完成后执行
+        window.addEventListener('load', function() {
+            // 微信环境下的特殊处理
+            if (isWechatBrowser()) {
+                // 可以添加微信JS-SDK相关功能
+                console.log('在微信浏览器中打开');
+            }
+        });
+
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('py-2');
+                nav.classList.remove('py-3');
+            } else {
+                nav.classList.add('py-3');
+                nav.classList.remove('py-2');
+            }
+        });
+    </script>
+</body>
+</html>
